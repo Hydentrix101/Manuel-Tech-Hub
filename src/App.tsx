@@ -3,31 +3,19 @@ import {
   ArrowRight,
   ArrowDown,
   BadgeCheck,
-  Bell,
   Check,
-  ChevronDown,
   Clock,
   CreditCard,
   Eye,
-  FileSpreadsheet,
-  GraduationCap,
   MapPin,
   Menu,
-  MessageCircle,
   Phone,
   Play,
-  Send,
   ShieldCheck,
-  Sparkles,
-  Store,
-  Timer,
-  TrendingUp,
-  Workflow,
   X,
   Zap,
   Mail,
   CalendarCheck,
-  MousePointerClick,
 } from "lucide-react";
 import { cn } from "./utils/cn";
 
@@ -105,11 +93,10 @@ function Nav() {
   }, []);
 
   const links = [
-    { label: "Hero", href: "#hero" },
-    { label: "Pricing", href: "#pricing" },
+    { label: "Prices", href: "#pricing" },
     { label: "Proof", href: "#proof" },
-    { label: "Process", href: "#process" },
-    { label: "Footer", href: "#footer" },
+    { label: "How it works", href: "#process" },
+    { label: "Contact", href: "#footer" },
   ];
 
   return (
@@ -202,7 +189,8 @@ function Nav() {
 
 function HeroVisual() {
   return (
-    <div className="relative mx-auto w-full max-w-[520px]">
+    <div id="demo" className="relative mx-auto w-full max-w-[520px]">
+      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-300">Demo</p>
       {/* Main admission card */}
       <div className="relative rounded-3xl border border-white/10 bg-[#101012] p-5 sm:p-6">
         <div className="mb-4 flex items-center justify-between">
@@ -292,11 +280,6 @@ function HeroVisual() {
         </p>
       </div>
 
-      {/* Floating badge */}
-      <div className="absolute -left-2 top-6 hidden rounded-full border border-white/10 bg-[#101012] px-3 py-1.5 text-xs font-medium text-zinc-200 sm:block">
-        <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-cyan-400 align-middle" />
-        Live demo — tap to explore
-      </div>
     </div>
   );
 }
@@ -305,27 +288,21 @@ function Hero() {
   return (
     <section id="hero" className="relative overflow-hidden border-b border-white/10 pt-28 sm:pt-32 lg:pt-36">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-14 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24">
+        <div className="grid items-center gap-14 pb-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-300">01 / Hero</p>
-            <Reveal>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-zinc-300">
-                <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
-                For Nigerian SMEs · Schools · Campus vendors · Young builders
-              </p>
-            </Reveal>
 
             <Reveal delay={1}>
               <h1 className="mt-6 font-display text-[42px] font-bold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-[68px]">
-                Turn DMs &amp; admissions into{" "}
-                <span className="text-cyan-300">booked enquiries.</span>
+                A simple page that sends people to{" "}
+                <span className="text-cyan-300">WhatsApp.</span>
               </h1>
             </Reveal>
 
             <Reveal delay={2}>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-                Manuel Tech Hub builds fast, mobile-first pages and WhatsApp flows — so parents, customers
-                and students stop scrolling and start booking. Preview-first. Milestone deposit. No wahala.
+                We help schools, shops and local businesses show the right details, answer common questions
+                and make it easy for customers to ask, order or book.
               </p>
             </Reveal>
 
@@ -341,24 +318,16 @@ function Hero() {
                   Chat on WhatsApp
                 </a>
                 <a
-                  href="#demos"
+                  href="#demo"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10"
                 >
                   <Play className="h-4 w-4 text-cyan-300" />
-                  View Demo Showcase
+                  See a demo
                   <ArrowDown className="h-4 w-4 text-zinc-400" />
                 </a>
               </div>
-              <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
-                <span className="inline-flex items-center gap-1.5">
-                  <Eye className="h-3.5 w-3.5 text-cyan-300" /> Preview in 48 hrs
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CreditCard className="h-3.5 w-3.5 text-cyan-300" /> 40% deposit to build
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-cyan-300" /> Preview before deposit
-                </span>
+              <p className="mt-4 max-w-lg text-xs leading-relaxed text-zinc-500">
+                You see a clickable preview first. You only pay to build after you approve it.
               </p>
             </Reveal>
 
@@ -371,13 +340,13 @@ function Hero() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Live niches</dt>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">WhatsApp tap</dt>
                   <dd className="mt-1 font-display text-2xl font-semibold text-white">
-                    <AnimatedNumber value={3} />
+                    <AnimatedNumber value={1} />
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Mobile-first</dt>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Works on</dt>
                   <dd className="mt-1 font-display text-2xl font-semibold text-white">100%</dd>
                 </div>
               </dl>
@@ -389,473 +358,8 @@ function Hero() {
           </Reveal>
         </div>
 
-        {/* Audience strip */}
-        <div className="border-t border-white/10 py-5">
-          <div className="flex flex-wrap items-center justify-center gap-2 text-center sm:gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">Built for</span>
-            {["SMEs & shops", "Private school proprietors", "Campus vendors", "Local buyers"].map((a) => (
-              <span
-                key={a}
-                className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-zinc-300"
-              >
-                {a}
-              </span>
-            ))}
-          </div>
-          <NicheSwitcher />
-        </div>
       </div>
     </section>
-  );
-}
-
-/* ------------------------------ niche switcher ------------------------------ */
-
-type NicheKey = "school" | "vendor" | "automation";
-
-const NICHES: Record<
-  NicheKey,
-  {
-    label: string;
-    short: string;
-    icon: React.ReactNode;
-    audience: string;
-    headline: string;
-    desc: string;
-    features: string[];
-    metrics: { value: number; decimals?: number; prefix?: string; suffix?: string; label: string }[];
-    cta: string;
-  }
-> = {
-  school: {
-    label: "School Admission Page",
-    short: "Schools",
-    icon: <GraduationCap className="h-5 w-5" />,
-    audience: "For private school proprietors",
-    headline: "Admissions page that books tours, not just views.",
-    desc: "Fees, classes, gallery, map and WhatsApp tour booking in one page parents actually finish — on any phone, even on slow 4G.",
-    features: [
-      "Admission form → WhatsApp + Google Sheet",
-      "Google Maps pin + directions for parents",
-      "Fees & class breakdown, no hidden charges",
-      "Tour date picker with auto-confirmation",
-    ],
-    metrics: [
-      { value: 127, label: "enquiries / month" },
-      { value: 68, suffix: "%", label: "form completion" },
-      { value: 3.2, decimals: 1, suffix: "×", label: "tour bookings" },
-      { value: 24, suffix: "h", label: "avg. response time" },
-    ],
-    cta: "I run a school — show me this preview",
-  },
-  vendor: {
-    label: "Vendor Storefront + WhatsApp Flow",
-    short: "Vendors",
-    icon: <Store className="h-5 w-5" />,
-    audience: "For campus vendors & SMEs",
-    headline: "Catalogue that closes on WhatsApp.",
-    desc: "Browse, tap to order, get an auto-reply with price and delivery — no more endless “price?” DMs. Built for UNILAG, UI, UNN and beyond.",
-    features: [
-      "Product grid with live stock badges",
-      "One-tap WhatsApp order with cart summary",
-      "Auto-reply catalogue & delivery zones",
-      "Campus pickup / delivery options",
-    ],
-    metrics: [
-      { value: 340, label: "chats / month" },
-      { value: 42, suffix: "%", label: "catalogue → order" },
-      { value: 18, suffix: " min", label: "avg. reply time" },
-      { value: 2.4, decimals: 1, prefix: "₦", suffix: "m", label: "tracked sales (demo)" },
-    ],
-    cta: "I sell on campus — show me this preview",
-  },
-  automation: {
-    label: "Lead-to-Sheet Automation",
-    short: "Automation",
-    icon: <Workflow className="h-5 w-5" />,
-    audience: "For busy local teams",
-    headline: "Every lead logged. Every reply sent.",
-    desc: "Form → Google Sheet → WhatsApp auto-reply. No copy-paste, no missed enquiries, no “I didn’t see your message” stories.",
-    features: [
-      "Form submissions land in Sheet in seconds",
-      "Instant WhatsApp confirmation to the lead",
-      "Owner alert + 24h follow-up reminder",
-      "Simple Sheet dashboard you can actually read",
-    ],
-    metrics: [
-      { value: 96, suffix: "%", label: "leads auto-logged" },
-      { value: 12, suffix: " hrs", label: "saved / month" },
-      { value: 0, label: "missed leads (demo)" },
-      { value: 4, suffix: "-step", label: "hands-free flow" },
-    ],
-    cta: "I want this automation — show me",
-  },
-};
-
-function SchoolMock() {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#09090b]">
-      <div className="flex items-center gap-2 border-b border-white/10 bg-[#16161a] px-4 py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-        <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-        <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
-        <span className="ml-2 truncate rounded-md bg-white/5 px-3 py-1 font-mono text-[11px] text-zinc-400">
-          brightfuture-academy.ng/admissions
-        </span>
-        <span className="ml-auto hidden shrink-0 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 sm:block">
-          LIVE PREVIEW
-        </span>
-      </div>
-      <div className="p-4 sm:p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="font-display text-base font-semibold text-white sm:text-lg">Admissions 2026/2027</p>
-            <p className="text-xs text-zinc-400 sm:text-sm">Bright Future Academy · Creche to SS3</p>
-          </div>
-          <span className="rounded-full bg-cyan-400 px-2.5 py-1 text-[11px] font-bold text-zinc-950">Apply</span>
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-          {[
-            { k: "Creche", v: "₦180k/yr" },
-            { k: "Primary", v: "₦240k/yr" },
-            { k: "Secondary", v: "₦320k/yr" },
-          ].map((c) => (
-            <div key={c.k} className="rounded-xl border border-white/10 bg-[#16161a] px-2 py-3">
-              <p className="text-[11px] font-medium text-zinc-400">{c.k}</p>
-              <p className="mt-0.5 text-sm font-semibold text-white">{c.v}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 rounded-xl border border-white/10 bg-[#16161a] p-3">
-          <div className="flex items-center justify-between">
-            <p className="flex items-center gap-1.5 text-xs font-medium text-zinc-200">
-              <MapPin className="h-3.5 w-3.5 text-cyan-300" /> Find us — 14 Allen Avenue, Ikeja
-            </p>
-            <span className="text-[11px] font-semibold text-cyan-300">Directions →</span>
-          </div>
-          <div className="mt-3 h-20 rounded-lg border border-white/10 bg-[#09090b] p-3">
-            <div className="flex h-full items-center justify-center">
-              <span className="flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 text-xs font-medium text-cyan-200">
-                <MapPin className="h-3.5 w-3.5" /> School pin · 4.9 rating
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className="rounded-xl border border-white/10 bg-[#09090b] px-3 py-2.5 text-xs text-zinc-400">
-            Child name <span className="block text-sm text-zinc-200">—</span>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-[#09090b] px-3 py-2.5 text-xs text-zinc-400">
-            Parent phone <span className="block text-sm text-zinc-200">—</span>
-          </div>
-        </div>
-        <a
-          href={waLink("Hello Manuel Tech Hub, I want to book a school tour.")}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-cyan-400 py-3 text-sm font-semibold text-zinc-950"
-        >
-          <WhatsAppIcon className="h-4 w-4" /> Book tour on WhatsApp
-        </a>
-      </div>
-    </div>
-  );
-}
-
-function VendorMock() {
-  const products = [
-    { name: "Jollof + Chicken", price: "₦1,500", tag: "In stock", hot: true },
-    { name: "Suya Wrap", price: "₦2,000", tag: "In stock", hot: false },
-    { name: "Small Chops (6pc)", price: "₦1,200", tag: "5 left", hot: false },
-    { name: "Zobo 50cl", price: "₦800", tag: "In stock", hot: false },
-  ];
-  return (
-    <div className="mx-auto max-w-[380px] overflow-hidden rounded-[28px] border border-white/10 bg-[#09090b]">
-      <div className="border-b border-white/10 bg-[#16161a] px-5 py-4">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff7a66] font-display text-sm font-bold text-zinc-950">
-            MK
-          </span>
-          <div>
-            <p className="text-sm font-semibold text-white">Mama K Kitchen</p>
-            <p className="text-xs text-zinc-400">UNILAG · Open till 9 PM</p>
-          </div>
-          <span className="ml-auto flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Open
-          </span>
-        </div>
-        <div className="mt-3 flex gap-2">
-          {["All", "Food", "Drinks", "Combos"].map((t, i) => (
-            <span
-              key={t}
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium",
-                i === 0 ? "bg-cyan-400 text-zinc-950" : "border border-white/10 text-zinc-400"
-              )}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className="grid grid-cols-2 gap-3 p-4">
-        {products.map((p) => (
-          <div key={p.name} className="rounded-2xl border border-white/10 bg-[#16161a] p-3">
-            <div className="flex h-16 items-center justify-center rounded-xl bg-[#09090b] font-display text-lg font-bold text-zinc-600">
-              {p.name.split(" ").map((w) => w[0]).join("")}
-            </div>
-            <p className="mt-2.5 text-xs font-semibold text-white">{p.name}</p>
-            <div className="mt-1 flex items-center justify-between">
-              <span className="text-xs font-bold text-cyan-300">{p.price}</span>
-              <span
-                className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[9px] font-semibold",
-                  p.hot ? "bg-[#ff7a66]/15 text-[#ffb4a6]" : "bg-white/10 text-zinc-400"
-                )}
-              >
-                {p.tag}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="border-t border-white/10 bg-[#16161a] p-4">
-        <div className="rounded-2xl rounded-tl-sm bg-white/10 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-200">
-          Hi! I want Jollof + Chicken and Zobo. Delivery to Hall C?
-        </div>
-        <div className="mt-2 ml-auto max-w-[90%] rounded-2xl rounded-tr-sm bg-cyan-400 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-zinc-950">
-          Yes! Total ₦2,300. Delivery ₦300. Pay on delivery — confirm?
-        </div>
-        <a
-          href={waLink("Hello Manuel Tech Hub, I want to order from your catalogue.")}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-3 flex items-center gap-2 rounded-full border border-white/10 bg-[#09090b] px-4 py-2.5 text-xs text-zinc-500"
-        >
-          <MessageCircle className="h-3.5 w-3.5" /> Order via WhatsApp…
-          <Send className="ml-auto h-3.5 w-3.5 text-cyan-300" />
-        </a>
-      </div>
-    </div>
-  );
-}
-
-function AutomationMock() {
-  const rows = [
-    { name: "Adaeze O.", src: "Admission form", time: "09:41", status: "Replied" },
-    { name: "Tunde B.", src: "Vendor catalogue", time: "10:02", status: "Replied" },
-    { name: "Fatima S.", src: "Landing page", time: "10:17", status: "Follow-up" },
-  ];
-  return (
-    <div className="space-y-3">
-      {/* Flow steps */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        {[
-          { icon: <MousePointerClick className="h-4 w-4" />, title: "Form filled", sub: "Web · 10:17 AM" },
-          { icon: <FileSpreadsheet className="h-4 w-4" />, title: "Sheet row", sub: "Auto-logged" },
-          { icon: <WhatsAppIcon className="h-4 w-4" />, title: "Auto-reply", sub: "WhatsApp · 12 sec" },
-        ].map((s, i) => (
-          <div key={s.title} className="relative rounded-2xl border border-white/10 bg-[#16161a] p-3.5 text-center sm:p-4">
-            <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-cyan-400/10 text-cyan-300">
-              {s.icon}
-            </span>
-            <p className="mt-2 text-xs font-semibold text-white sm:text-sm">{s.title}</p>
-            <p className="text-[11px] text-zinc-500">{s.sub}</p>
-            {i < 2 && (
-              <ArrowRight className="absolute -right-2.5 top-1/2 z-10 hidden h-4 w-4 -translate-y-1/2 text-cyan-300 sm:block" />
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Sheet */}
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#09090b]">
-        <div className="flex items-center gap-2 border-b border-white/10 bg-[#16161a] px-4 py-3">
-          <FileSpreadsheet className="h-4 w-4 text-emerald-300" />
-          <span className="font-mono text-xs text-zinc-300">leads — Google Sheet</span>
-          <span className="ml-auto flex items-center gap-1.5 text-[10px] font-semibold text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Syncing live
-          </span>
-        </div>
-        <div className="divide-y divide-white/5">
-          {rows.map((r, i) => (
-            <div
-              key={r.name}
-              className="flex items-center gap-3 px-4 py-3"
-              style={{ animationDelay: `${i * 120}ms` }}
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white">
-                {r.name.split(" ").map((w) => w[0]).join("")}
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-white">{r.name}</p>
-                <p className="truncate text-xs text-zinc-500">{r.src}</p>
-              </div>
-              <span className="font-mono text-[11px] text-zinc-500">{r.time}</span>
-              <span
-                className={cn(
-                  "rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                  r.status === "Replied" ? "bg-emerald-400/10 text-emerald-300" : "bg-[#ff7a66]/15 text-[#ffb4a6]"
-                )}
-              >
-                {r.status}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Owner alert */}
-      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#16161a] p-4">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ff7a66]/15 text-[#ffb4a6]">
-          <Bell className="h-4 w-4" />
-        </span>
-        <div className="min-w-0">
-          <p className="text-sm font-medium text-white">Owner notified instantly</p>
-          <p className="truncate text-xs text-zinc-500">“New lead: Fatima S. — Admission form” · WhatsApp alert</p>
-        </div>
-        <span className="ml-auto shrink-0 font-mono text-[10px] uppercase tracking-widest text-zinc-500">Just now</span>
-      </div>
-    </div>
-  );
-}
-
-function NicheSwitcher() {
-  const [active, setActive] = useState<NicheKey>("school");
-  const niche = NICHES[active];
-  const keys: NicheKey[] = ["school", "vendor", "automation"];
-
-  return (
-    <div id="demos" className="relative py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-300">
-                Live Niche Switcher
-              </p>
-              <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                Pick your niche. See it work.
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Three live demos, zero fluff. Switch tabs to preview how your page or flow would feel on a
-                real customer&apos;s phone.
-              </p>
-            </div>
-            <p className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-zinc-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              All metrics are demo previews — sample data
-            </p>
-          </div>
-        </Reveal>
-
-        {/* Tabs */}
-        <Reveal delay={1}>
-          <div
-            className="mt-8 grid grid-cols-3 gap-2 rounded-2xl border border-white/10 bg-[#101012] p-2 sm:rounded-full sm:p-1.5"
-            role="tablist"
-            aria-label="Demo niches"
-          >
-            {keys.map((k) => {
-              const n = NICHES[k];
-              const isActive = active === k;
-              return (
-                <button
-                  key={k}
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActive(k)}
-                  className={cn(
-                    "flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-xs font-semibold transition-all sm:rounded-full sm:px-5 sm:text-sm",
-                    isActive
-                      ? "bg-cyan-400 text-zinc-950"
-                      : "text-zinc-400 hover:bg-white/5 hover:text-white"
-                  )}
-                >
-                  <span className={cn("hidden sm:block", isActive ? "text-zinc-950" : "text-cyan-300")}>{n.icon}</span>
-                  <span className="leading-tight sm:hidden">{n.short}</span>
-                  <span className="hidden leading-tight sm:inline">{n.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
-
-        {/* Panel */}
-        <Reveal delay={2}>
-          <div key={active} className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-10">
-            <div className="flex flex-col">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#ffb4a6]">{niche.audience}</p>
-              <h3 className="mt-3 font-display text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
-                {niche.headline}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">{niche.desc}</p>
-
-              <ul className="mt-6 space-y-2.5">
-                {niche.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-sm text-zinc-300">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-400/10 text-cyan-300">
-                      <Check className="h-3 w-3" />
-                    </span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Metrics */}
-              <div className="mt-8">
-                <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                  <TrendingUp className="h-3.5 w-3.5 text-cyan-300" />
-                  Sample metrics · Demo preview — not client results
-                </p>
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  {niche.metrics.map((m) => (
-                    <div
-                      key={m.label}
-                      className="rounded-2xl border border-white/10 bg-[#101012] p-4"
-                    >
-                      <p className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                        <AnimatedNumber
-                          value={m.value}
-                          decimals={m.decimals ?? 0}
-                          prefix={m.prefix ?? ""}
-                          suffix={m.suffix ?? ""}
-                        />
-                      </p>
-                      <p className="mt-1 text-xs text-zinc-500">{m.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={waLink(`Hello Manuel Tech Hub, ${niche.cta}`)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-cyan-300"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  {niche.cta}
-                </a>
-                <span className="inline-flex items-center justify-center gap-1.5 text-xs text-zinc-500">
-                  <Timer className="h-3.5 w-3.5" /> Preview in 48 hrs · No deposit yet
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:pt-2">
-              {active === "school" && <SchoolMock />}
-              {active === "vendor" && <VendorMock />}
-              {active === "automation" && <AutomationMock />}
-              <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
-                Interactive demo · Sample content for illustration
-              </p>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </div>
   );
 }
 
@@ -866,20 +370,20 @@ function HowItWorks() {
     {
       icon: <Eye className="h-5 w-5" />,
       step: "01",
-      title: "Preview first",
-      desc: "Tell us your goal on WhatsApp. We send a clickable preview in 48 hours — you approve the look before any deposit.",
+      title: "Tell us what you need",
+      desc: "Tap WhatsApp and tell us about your school, shop or service. We ask only the details needed to build it.",
     },
     {
       icon: <CreditCard className="h-5 w-5" />,
       step: "02",
-      title: "Milestone deposit",
-      desc: "Pay 40% to start building. The balance is only due at launch, after you’ve tested it on your own phone.",
+      title: "See a preview first",
+      desc: "We send a simple clickable preview within 48 hours. Ask for changes before you pay to build.",
     },
     {
       icon: <BadgeCheck className="h-5 w-5" />,
       step: "03",
-      title: "Launch + handover",
-      desc: "We launch, connect your WhatsApp & Sheet, and hand over logins. You own everything — domain, files, data.",
+      title: "Approve, pay and launch",
+      desc: "Approve the preview, pay 40% to build, then pay the remaining 60% at launch after testing it on your phone.",
     },
   ];
   return (
@@ -890,12 +394,11 @@ function HowItWorks() {
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-300">04 / Process</p>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                No surprises. Just milestones.
+                Simple steps. Clear decisions.
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
-              Built for busy proprietors and vendors — short messages, clear prices, and a preview you can
-              judge with your own eyes.
+              No technical talk. You see the page, approve it, and then we build and launch it.
             </p>
           </div>
         </Reveal>
@@ -915,7 +418,6 @@ function HowItWorks() {
             </Reveal>
           ))}
         </div>
-        <Faq />
       </div>
     </section>
   );
@@ -1014,8 +516,8 @@ function CostCalculator() {
 
   return (
     <div className="rounded-3xl border border-white/10 bg-[#101012] p-5 sm:p-6">
-      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">Demo math · editable</p>
-      <h3 className="mt-3 font-display text-xl font-semibold text-white">Cost of Inaction calculator</h3>
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">Try the numbers</p>
+      <h3 className="mt-3 font-display text-xl font-semibold text-white">What missed enquiries could cost</h3>
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">
         Estimate the monthly value of enquiries that never become an admission, order or booking.
       </p>
@@ -1049,7 +551,7 @@ function CostCalculator() {
           ₦{monthlyCost.toLocaleString("en-NG", { maximumFractionDigits: 0 })}
         </p>
         <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
-          Formula: missed weekly enquiries × average value × 4.33 weeks. Planning estimate, not a guarantee.
+          Example only: missed enquiries each week × average value × 4.33 weeks.
         </p>
       </div>
     </div>
@@ -1077,18 +579,18 @@ function WorkflowRunner() {
     setRunning(true);
   };
   const statuses = [
-    "Waiting for a parent enquiry...",
-    "Admission intake received",
-    "Google Sheet row created",
-    "WhatsApp confirmation sent",
+    "Waiting for a parent to send details...",
+    "Parent details received",
+    "Enquiry saved in a simple list",
+    "WhatsApp reply sent",
   ];
 
   return (
     <div id="workflow" className="rounded-3xl border border-white/10 bg-[#101012] p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">Live status output</p>
-          <h3 className="mt-2 font-display text-xl font-semibold text-white">Workflow preview</h3>
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">What happens next</p>
+          <h3 className="mt-2 font-display text-xl font-semibold text-white">See the WhatsApp flow</h3>
         </div>
         <button
           onClick={run}
@@ -1113,7 +615,9 @@ function WorkflowRunner() {
           ))}
         </div>
       </div>
-      <p className="mt-3 text-[11px] text-zinc-500">Simulated intake → Sheet → WhatsApp status. No real data is sent.</p>
+      <p className="mt-3 text-[11px] text-zinc-500">
+        Example only: a parent sends details, they are saved, and a WhatsApp reply is sent.
+      </p>
     </div>
   );
 }
@@ -1130,9 +634,9 @@ function CaseStudyDrawer({ open, onClose }: { open: boolean; onClose: () => void
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">Focused case study</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">School page example</p>
             <h3 id="case-study-title" className="mt-2 font-display text-2xl font-semibold text-white">
-              School admission intake
+              From enquiry to tour booking
             </h3>
           </div>
           <button
@@ -1145,9 +649,9 @@ function CaseStudyDrawer({ open, onClose }: { open: boolean; onClose: () => void
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
-            ["Before", "Parents ask fees, location and booking steps in separate DMs."],
-            ["Build", "One mobile page with fees, Maps and a short admission intake."],
-            ["After", "One WhatsApp handoff, a Sheet row and a clear tour confirmation."],
+            ["Before", "Parents ask about fees, location and booking in separate messages."],
+            ["Build", "One phone-friendly page shows fees, Maps and a short enquiry form."],
+            ["After", "The parent taps WhatsApp and receives a clear tour confirmation."],
           ].map(([title, text]) => (
             <div key={title} className="rounded-2xl border border-white/10 bg-[#09090b] p-4">
               <p className="text-xs font-semibold text-cyan-300">{title}</p>
@@ -1156,8 +660,8 @@ function CaseStudyDrawer({ open, onClose }: { open: boolean; onClose: () => void
           ))}
         </div>
         <p className="mt-5 text-sm leading-relaxed text-zinc-400">
-          This is a realistic build outline, not a client claim. The useful proof is the handoff: fewer
-          repeated questions, a structured intake and a clear next action for the parent.
+          This is a simple example, not a client claim. It shows how the page gives parents one clear
+          next step instead of several separate messages.
         </p>
         <a
           href={waLink("Hello Manuel Tech Hub, I want a school admission + Maps preview.")}
@@ -1180,11 +684,10 @@ function ProofGrid() {
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-300">03 / Proof & Calculator</p>
           <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            A clear next step beats a clever landing page.
+            One clear next step for every buyer.
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-            See how a scattered DM becomes a structured school admission, WhatsApp handoff and follow-up.
-            Sample data is labeled for clear, honest proof.
+            See how a scattered message becomes a clear school enquiry, WhatsApp handoff and reply.
           </p>
         </Reveal>
 
@@ -1192,10 +695,10 @@ function ProofGrid() {
           <Reveal>
             <div className="h-full rounded-3xl border border-white/10 bg-[#101012] p-5 sm:p-6">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Before vs. After</p>
-              <h3 className="mt-3 font-display text-xl font-semibold text-white">DM-to-order breakdown</h3>
+              <h3 className="mt-3 font-display text-xl font-semibold text-white">From message to clear enquiry</h3>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-[#09090b] p-4">
-                  <p className="text-xs font-semibold text-[#ffb4a6]">Before · scattered DMs</p>
+                  <p className="text-xs font-semibold text-[#ffb4a6]">Before · several messages</p>
                   <div className="mt-3 space-y-2 text-xs text-zinc-400">
                     <p className="rounded-xl rounded-tl-sm bg-white/10 px-3 py-2">“How much is Primary 3?”</p>
                     <p className="ml-auto max-w-[90%] rounded-xl rounded-tr-sm bg-cyan-400/10 px-3 py-2 text-zinc-300">
@@ -1203,10 +706,10 @@ function ProofGrid() {
                     </p>
                     <p className="rounded-xl rounded-tl-sm bg-white/10 px-3 py-2">“Can I book a tour?”</p>
                   </div>
-                  <p className="mt-3 text-[11px] text-zinc-500">Three replies. No structured intake.</p>
+                  <p className="mt-3 text-[11px] text-zinc-500">Three replies. No clear next step.</p>
                 </div>
                 <div className="rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-4">
-                  <p className="text-xs font-semibold text-cyan-300">After · one intake</p>
+                  <p className="text-xs font-semibold text-cyan-300">After · one simple form</p>
                   <div className="mt-3 rounded-xl border border-white/10 bg-[#09090b] p-3">
                     <p className="text-xs font-medium text-white">Admission intake</p>
                     <div className="mt-2 grid grid-cols-2 gap-2 text-[10px] text-zinc-500">
@@ -1219,14 +722,14 @@ function ProofGrid() {
                       Send to WhatsApp
                     </p>
                   </div>
-                  <p className="mt-3 text-[11px] text-zinc-500">One clear handoff. Sheet row + reply.</p>
+                  <p className="mt-3 text-[11px] text-zinc-500">One clear handoff and a quick reply.</p>
                 </div>
               </div>
               <button
                 onClick={() => setCaseOpen(true)}
                 className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300"
               >
-                Open focused case study <ArrowRight className="h-4 w-4" />
+                See a school example <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </Reveal>
@@ -1256,11 +759,11 @@ const PLANS = [
     deposit: "Preview first · 40% to build",
     tagline: "One page that sells the click to WhatsApp.",
     features: [
-      "Mobile-first one-page site",
-      "WhatsApp CTA + click-to-call",
-      "Services, gallery & testimonials you provide",
-      "Basic SEO + Google Business link",
-      "48hr clickable preview",
+      "A clear one-page website",
+      "A WhatsApp button for enquiries",
+      "Your services, photos and prices",
+      "Easy-to-find Google Business link",
+      "A clickable preview in 48 hours",
     ],
     cta: "Hello Manuel Tech Hub, I want a Landing Page preview.",
     featured: false,
@@ -1272,11 +775,11 @@ const PLANS = [
     deposit: "Preview first · 40% to build",
     tagline: "Admissions, fees and directions in one place.",
     features: [
-      "Everything in Landing Page",
-      "Admission form → WhatsApp + Sheet",
-      "Fees & class breakdown",
-      "Google Maps pin + directions",
-      "Tour booking + auto-confirmation",
+      "A clear school landing page",
+      "Admission form sent to WhatsApp",
+      "Fees and classes explained",
+      "Google Maps location and directions",
+      "Tour booking with a quick reply",
     ],
     cta: "Hello Manuel Tech Hub, I want a School Admission + Maps preview.",
     featured: true,
@@ -1288,27 +791,27 @@ const PLANS = [
     deposit: "Preview first · 40% to build",
     tagline: "Browse, order and get replied — automatically.",
     features: [
-      "Product catalogue with stock badges",
-      "One-tap WhatsApp ordering",
-      "Auto-replies for price & delivery",
-      "Campus delivery zones & pickup",
-      "Order log in Google Sheet",
+      "A simple product catalogue",
+      "One-tap WhatsApp orders",
+      "Quick replies for price and delivery",
+      "Pickup and delivery details",
+      "A simple list of incoming orders",
     ],
     cta: "Hello Manuel Tech Hub, I want a WhatsApp Catalogue preview.",
     featured: false,
   },
   {
     name: "Automation Setup",
-    price: "From ₦15k",
+    price: "From ₦20k",
     range: "",
     deposit: "Preview first · 40% to build",
     tagline: "Form → Sheet → WhatsApp, hands-free.",
     features: [
-      "Everything in your chosen page",
-      "Form → Sheet → WhatsApp flow",
-      "Owner alerts + follow-up reminders",
-      "Sheet dashboard + handover training",
-      "14 days free tweaks after launch",
+      "Works with the page you choose",
+      "Customer details saved automatically",
+      "A quick WhatsApp reply",
+      "An easy list of enquiries",
+      "14 days of free small changes",
     ],
     cta: "Hello Manuel Tech Hub, I want an Automation Setup preview.",
     featured: false,
@@ -1323,11 +826,11 @@ function Pricing() {
           <div className="text-center">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-300">02 / Flexible Pricing</p>
             <h2 className="mx-auto mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Clear prices. Preview first.
+              Flexible prices. See it first.
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-              No “DM for price.” No hidden fees. You see a clickable preview before you pay the balance —
-              and you own everything at launch.
+              These are starting points. You see a clickable preview before you pay, and we explain any
+              extra work before it starts.
             </p>
           </div>
         </Reveal>
@@ -1339,7 +842,7 @@ function Pricing() {
                 className={cn(
                   "relative flex h-full flex-col rounded-3xl border p-6",
                   plan.featured
-                    ? "border-cyan-400/50 bg-[#101012]"
+                    ? "map-grid border-cyan-400/50 bg-[#101012]"
                     : "border-white/10 bg-[#101012]"
                 )}
               >
@@ -1377,7 +880,7 @@ function Pricing() {
                   )}
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  Get preview
+                  Ask on WhatsApp
                 </a>
                 <p className="mt-3 text-center text-[11px] text-zinc-600">
                   Preview in 48 hrs · 60% balance at launch
@@ -1393,9 +896,8 @@ function Pricing() {
               <ShieldCheck className="h-5 w-5" />
             </span>
             <p className="text-sm leading-relaxed text-zinc-400">
-              <span className="font-semibold text-white">Preview-first milestones:</span> approve the
-              clickable preview, pay 40% to build, then the remaining 60% at launch after you test it on
-              your phone.
+              <span className="font-semibold text-white">Preview first:</span> approve the page, pay 40%
+              to build, then pay the remaining 60% at launch after testing it on your phone.
             </p>
             <a
               href={waLink("Hello Manuel Tech Hub, I want to discuss pricing and milestones.")}
@@ -1409,93 +911,6 @@ function Pricing() {
         </Reveal>
       </div>
     </section>
-  );
-}
-
-/* ------------------------------------ FAQ ------------------------------------ */
-
-const FAQS = [
-  {
-    q: "How does “preview-first” work?",
-    a: "You message us on WhatsApp with your goal (e.g. “I run a school in Ikeja”). Within 48 hours we send a clickable preview link — real layout, real copy structure, your colours. You approve or request changes before paying anything beyond the deposit. No preview, no pressure.",
-  },
-  {
-    q: "What do you need from me to start?",
-    a: "Just three things: your WhatsApp number, your services/fees or product list, and any photos or logo you have (phone photos are fine). We’ll guide you with a short checklist on WhatsApp — most clients finish it in one evening.",
-  },
-  {
-    q: "Can you use my existing WhatsApp number?",
-    a: "Yes. We connect the page to the WhatsApp number you already use with customers — no need to change numbers. Auto-replies and order flows are set up on that same number, and you keep full control of it.",
-  },
-  {
-    q: "Do you handle domain and hosting?",
-    a: "Yes, at cost — and everything is registered in your name so you own it. Typical domain + hosting is far cheaper than one lost admission or one week of missed orders. We’ll show you the exact cost before we buy anything.",
-  },
-  {
-    q: "How long does a build take?",
-    a: "Preview in 48 hours. After your 40% deposit, most builds launch in 5–7 working days. Automation setups can take up to 10 days depending on your forms and Sheet structure — we’ll confirm the timeline before you pay.",
-  },
-  {
-    q: "What if I need changes after launch?",
-    a: "Every build includes 14 days of free tweaks after launch (text, prices, photos, small layout changes). After that, small updates are charged per request — we’ll always quote first, so there are no surprise bills.",
-  },
-];
-
-function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <div id="faq" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="text-center">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-300">FAQ</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Questions? Answered straight.
-            </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm text-zinc-400">
-              Still unsure? Ask us anything on WhatsApp — we reply in plain English, no sales script.
-            </p>
-          </div>
-        </Reveal>
-
-        <Reveal delay={1}>
-          <div className="mt-10 divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/10 bg-[#101012]">
-            {FAQS.map((item, i) => {
-              const isOpen = open === i;
-              return (
-                <div key={item.q}>
-                  <button
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
-                    aria-expanded={isOpen}
-                  >
-                    <span className="text-sm font-semibold text-white sm:text-base">{item.q}</span>
-                    <span
-                      className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all",
-                        isOpen ? "rotate-180 border-cyan-400/50 bg-cyan-400/10 text-cyan-300" : "border-white/10 text-zinc-400"
-                      )}
-                    >
-                      <ChevronDown className="h-4 w-4" />
-                    </span>
-                  </button>
-                  <div
-                    className={cn(
-                      "grid transition-all duration-300 ease-out",
-                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    )}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="px-5 pb-6 text-sm leading-relaxed text-zinc-400 sm:px-6">{item.a}</p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </Reveal>
-      </div>
-    </div>
   );
 }
 
@@ -1518,11 +933,10 @@ function Footer({
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cyan-300">05 / Footer + Poll</p>
             <h2 className="mx-auto max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Ready to turn DMs into bookings?
+              Want a simple page that sends people to WhatsApp?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Send one WhatsApp message. Get a clickable preview in 48 hours. Decide with your eyes, not with
-              promises.
+              Send one WhatsApp message. We show you a clickable preview in 48 hours, then you decide.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <a
@@ -1538,7 +952,7 @@ function Footer({
                 href="#pricing"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/10"
               >
-                See Naira pricing
+                See prices
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
@@ -1559,8 +973,8 @@ function Footer({
               <span className="font-display text-base font-semibold text-white">Manuel Tech Hub</span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-400">
-              Mobile-first pages and WhatsApp flows for Nigerian SMEs, schools, campus vendors and local
-              buyers. Preview-first, milestone deposit.
+              Simple pages for Nigerian schools, shops and local businesses. You see a preview before
+              paying to build.
             </p>
             <div className="mt-5 rounded-2xl border border-white/10 bg-[#101012] p-4 text-sm">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">Contact details</p>
@@ -1609,10 +1023,10 @@ function Footer({
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">Explore</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
-                { label: "Demo Showcase", href: "#demos" },
-                { label: "Buyer Proof", href: "#proof" },
-                { label: "Naira Pricing", href: "#pricing" },
-                { label: "FAQ", href: "#faq" },
+                { label: "Demo", href: "#demo" },
+                { label: "Prices", href: "#pricing" },
+                { label: "Proof", href: "#proof" },
+                { label: "How it works", href: "#process" },
               ].map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="text-zinc-400 transition hover:text-white">
@@ -1651,11 +1065,8 @@ function Footer({
           <p>© {new Date().getFullYear()} Manuel Tech Hub · Built in Nigeria for Nigerian businesses.</p>
           <p className="flex items-center gap-2">
             <ShieldCheck className="h-3.5 w-3.5 text-cyan-300" />
-            Proof is clearly labeled — no invented reviews
+            Clear examples — no invented reviews
           </p>
-          <a href="#workflow" className="text-[11px] text-zinc-600 transition hover:text-zinc-400">
-            Builder teardown
-          </a>
         </div>
       </div>
 
@@ -1681,7 +1092,7 @@ function StickyMobileBar() {
           WhatsApp preview
         </a>
         <a
-          href="#demos"
+          href="#demo"
           className="flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white"
         >
           Demos
